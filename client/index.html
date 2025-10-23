@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>SimpliCode/XNK</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Favicon opcional (evita 404) -->
+  <link rel="icon" href="favicon.ico" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Viz.js para dibujar DOT (opcional, controlado por un checkbox) -->
+<script src="https://cdn.jsdelivr.net/npm/viz.js@2.1.2/viz.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/viz.js@2.1.2/full.render.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SimpliCode/XNK</div>
+
+    <div class="toolbar">
+      <select id="select-ejemplo" title="Cargar ejemplo">
+        <option value="">— Cargar ejemplo —</option>
+      </select>
+
+      <button id="btn-interpretar" class="btn success">Interpretar (Ctrl+Enter)</button>
+
+      <button id="btn-config" class="btn">API</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Código -->
+    <section class="card span-2">
+      <div class="card-header">
+        <div class="title">Código</div>
+        <label class="inline">
+          <input type="checkbox" id="chk-auto" />
+          Ejecutar al pegar
+        </label>
+      </div>
+      <textarea id="codigo" spellcheck="false" placeholder="ingresar x como entero con valor 10;
+imprimir x + 5;"></textarea>
+      <div class="hint">Atajo: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></div>
+    </section>
+
+    <!-- Consola -->
+    <section class="card">
+      <div class="card-header">
+        <div class="title">Consola</div>
+        <div class="actions">
+          <button id="btn-copiar-consola" class="btn small">Copiar</button>
+        </div>
+      </div>
+      <pre id="consola" class="scroll"></pre>
+    </section>
+
+    <!-- Errores -->
+    <section class="card span-2">
+      <div class="card-header">
+        <div class="title">Errores</div>
+        <div class="actions">
+          <button id="btn-limpiar-errores" class="btn small">Limpiar</button>
+        </div>
+      </div>
+      <div id="errores" class="scroll">Sin errores.</div>
+    </section>
+
+    <!-- Símbolos -->
+    <section class="card">
+      <div class="card-header">
+        <div class="title">Símbolos</div>
+        <div class="actions">
+          <button id="btn-simbolos" class="btn small">Actualizar</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="tabla-simbolos">
+          <thead>
+            <tr><th>ID</th><th>Tipo</th><th>Valor</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AST -->
+    <section class="card span-3">
+      <div class="card-header">
+        <div class="title">AST</div>
+        <div class="actions">
+          <label class="inline">
+            <input type="checkbox" id="chk-dibujar" checked />
+            Dibujar con Viz.js
+          </label>
+          <button id="btn-descargar-dot" class="btn small">Descargar .dot</button>
+        </div>
+      </div>
+
+      <div id="ast-area" class="ast-area">
+        <div id="ast-svg" class="ast-svg"></div>
+        <pre id="ast-dot" class="scroll"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status">Listo.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
